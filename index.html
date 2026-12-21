@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Хороший текст, с агентом или без · визуальный конспект</title>
+<meta name="theme-color" content="#f5f0e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style data-reading-theme="v1">
+/* Книжная тема дайджестов v1. Описание и примеры: reading-theme.md. Вставляет apply-reading-theme.py. */
+:root{
+  --bg:#f5f0e8; --card:#fffdf9; --ink:#2b2826; --muted:#6b655f; --faint:#9a938b;
+  --line:#e8dfd2; --accent:#b0603d; --accent-soft:#f7e4d7; --sage:#4d6a50; --sage-soft:#e3ede2;
+  --lav-soft:#ebe7f5; --sky-soft:#e2ecf3; --code:#f1eae0;
+  --r:22px; --gap:12px;
+  --sans:"Golos Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--sans);overflow-wrap:break-word}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img{max-width:100%;height:auto}
+b,strong{font-weight:600}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);margin:0;letter-spacing:-.01em}
+h1{font-size:44px;line-height:1.1;font-weight:700;margin:6px 0 16px}
+h2{font-size:30px;line-height:1.15;font-weight:700}
+h3{font-size:24px;line-height:1.25;font-weight:700}
+h3 a{color:inherit}
+h4{font-size:18px;line-height:1.3;font-weight:600}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 7px}
+li::marker{color:var(--accent)}
+code,.k{font-family:var(--mono);font-size:.86em;background:var(--code);color:#5b4636;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+pre{background:var(--code);border-radius:12px;padding:12px 14px;overflow:auto;font-size:14px}
+pre code{background:none;padding:0}
+.accent,.em{color:var(--accent)}
+.hidden{display:none!important}
+[hidden]{display:none!important}
+#progress,.dot,.lk,.shot .zoom:not(button),.rv-hide{display:none!important}
+.rv{opacity:1!important;transform:none!important}
+
+/* Layout */
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+main{display:block}
+section{margin:0 auto}
+footer{text-align:center;color:var(--faint);font-size:14px;padding:48px 20px 64px}
+
+/* Navigation: one line, scrolls sideways on phones */
+nav{position:sticky;top:0;z-index:40;background:rgba(245,240,232,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:780px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;-webkit-overflow-scrolling:touch}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap;color:var(--muted);font-size:15px;padding:6px 12px;border-radius:999px}
+.nav-links a:hover{text-decoration:none;color:var(--ink)}
+.nav-links a.active{background:var(--accent-soft);color:var(--accent)}
+.nav-links small{color:var(--faint);margin-left:3px}
+
+/* Hero */
+.hero{padding-top:44px;padding-bottom:8px}
+header.hero:not(.wrap){max-width:none;padding-left:0;padding-right:0}
+.eyebrow{display:inline-block;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.02em;margin:0 0 4px}
+.sub,.hero>.lead,.hero .wrap>.lead{font-size:19px;line-height:1.55;color:var(--muted);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{background:var(--card);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--muted)}
+.chip b{color:var(--ink)}
+
+/* Blocks: white rounded panels on pastel background */
+.talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.radar-wrap,.filtered{background:var(--card);border-radius:var(--r);padding:28px 32px;margin:0 0 var(--gap)}
+.talk .lab,.box h2{font-size:15px;font-weight:600;color:var(--accent);margin:0 0 8px;letter-spacing:0}
+.talk p:last-child,.box>*:last-child{margin-bottom:0}
+
+/* Section heads */
+.shead{display:flex;align-items:center;gap:12px;margin:56px 0 18px}
+.shead .num{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:16px}
+.shead .count{color:var(--faint);font-size:16px;font-weight:600}
+section>.lead,.wrap>.lead,.topic-intro .lead{color:var(--muted);font-size:17px;margin:-6px 0 18px}
+.topic-intro{margin:0}
+.grid,.tricks,.items,.watch{display:block}
+
+/* Card anatomy */
+.trick-head,.item-head,.card-top{display:block;margin:0 0 6px}
+.tnum{display:block;color:var(--faint);font-size:14px;font-weight:600;letter-spacing:.04em;margin:0 0 4px}
+.card-top{color:var(--faint);font-size:14px}
+.card-top span{margin-right:8px}
+.who,.byline,.card .meta,.date,.srcline{color:var(--muted);font-size:14.5px}
+.who,.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:8px 0 18px}
+.byline span{color:var(--faint)}
+.au{font-weight:600}
+.src-tag,.rt,.lbl{color:var(--faint)}
+.cat,.tag{display:inline-block;background:var(--lav-soft);color:#5a5470;border-radius:999px;padding:1px 10px;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.card .meta{background:none;padding:0;border-radius:0;margin:8px 0 6px}
+.orig{color:var(--faint);font-size:14.5px;font-style:italic;margin-bottom:12px}
+.lead-in,.gist,.copy p,.about p{font-size:17.5px}
+.problem{font-weight:400}
+.lab,.try-lab,.point-label,.flow-label,.apply-panel h4,.why b,.risk b,.gap b{display:block;font-size:15px;font-weight:600;color:var(--accent);margin:0 0 6px;letter-spacing:0;text-transform:none}
+.why b,.risk b,.gap b{display:inline;margin:0}
+.about,.key{margin:0 0 16px}
+.try,.apply-panel{background:var(--accent-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.try ul,.apply-panel ol{margin-bottom:0}
+.measure{color:var(--muted)}
+.key-point{display:block;background:var(--sage-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.key-point .point-label{color:var(--sage)}
+.key-point strong{display:block;font-size:18px;line-height:1.4;margin:0 0 6px}
+.key-point p{margin:0;color:var(--ink)}
+.flow-block{margin:18px 0}
+.flow-label span{color:var(--faint);font-weight:400}
+.mini-flow{list-style:none;padding:0;counter-reset:none}
+.mini-flow li{display:flex;gap:12px;align-items:baseline}
+.flow-index{color:var(--accent);font-weight:700;font-size:14px;min-width:22px}
+.apply-caption{color:var(--muted)}
+.why,.risk,.gap{margin:14px 0}
+.risk,.gap{color:var(--muted)}
+.srcline{margin-top:10px}
+details{margin:16px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";}
+details[open] summary::before{content:"− ";}
+details[open] summary{margin-bottom:10px}
+summary span{display:none}
+dl{margin:0}
+dt{font-weight:600;color:var(--accent);font-size:15px;margin-top:10px}
+dd{margin:2px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px}
+.links a{font-weight:600}
+.links svg,.src svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-1px;margin-right:4px}
+
+/* Figures */
+figure{margin:20px 0;max-width:100%}
+.shot{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;margin-inline:auto}
+.shot img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto}
+.shot .badge{position:absolute;top:8px;left:8px;background:rgba(255,253,249,.92);color:var(--muted);font-size:12px;padding:2px 9px;border-radius:999px}
+button.zoom{all:unset;display:block;width:100%;cursor:zoom-in}
+button.zoom span{display:none}
+figcaption{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:8px}
+figcaption b{color:var(--ink)}
+.figbar{color:var(--muted);font-size:14px}
+
+/* Watch / radar / plan / meta */
+.watch-item h4{margin:0 0 4px}
+.watch-item .who{margin:4px 0 10px}
+.watch-item p:last-of-type{margin-bottom:8px}
+.watch-item .src{font-weight:600}
+.radar{margin:0;padding-left:20px}
+.radar li{margin-bottom:12px}
+.radar a{text-decoration:none!important}
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 18px;cursor:pointer;user-select:none}
+.check .box{width:22px;height:22px;flex:0 0 auto;border:2px solid var(--faint);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-top:2px;background:none;padding:0}
+.check .box svg{width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.check.done .box{background:var(--sage);border-color:var(--sage)}
+.check.done .box svg{opacity:1}
+.check.done .txt{color:var(--faint);text-decoration:line-through}
+.check .txt{flex:1}
+.check .when{color:var(--muted);font-size:13px;background:var(--sky-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.review-box label{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;cursor:pointer}
+.review-box label:last-child{margin-bottom:0}
+.review-box input[type=checkbox]{width:20px;height:20px;margin-top:4px;accent-color:var(--sage);flex:0 0 auto}
+.meta{font-size:14.5px;color:var(--muted)}
+.meta>div{margin-bottom:4px}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.funnel{color:var(--muted)}
+.filtered{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14.5px;color:var(--muted)}
+.plan{background:var(--card);border-radius:var(--r);padding:24px 28px 24px 48px}
+.top5{padding-left:22px;margin:0}
+.top5 li span{display:block;color:var(--muted);font-size:15px}
+.toc{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.toc b{color:var(--faint);font-weight:600}
+
+/* Search and filters */
+.toolbar,.tools-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.search-label{display:block;width:100%}
+.search-label span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type=search],.search{width:100%;flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+.flt,.reset{font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:7px 14px;background:var(--bg);color:var(--muted);cursor:pointer}
+.box .flt{background:var(--bg)}
+.flt.on{background:var(--accent);color:#fff}
+.reset{background:none;color:var(--accent);font-weight:600}
+.result,.found,.empty{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+
+/* Desktop sidebar (AI Engineering list) */
+.side{display:none}
+@media (min-width:1320px){
+  .side{display:block;position:fixed;left:24px;top:84px;width:250px;max-height:calc(100vh - 110px);overflow:auto;font-size:13.5px;line-height:1.4;scrollbar-width:thin}
+  .side ol{padding-left:22px;margin:0}
+  .side li{margin-bottom:8px}
+  .side a{color:var(--muted)}
+}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:200;background:rgba(43,40,38,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:64px 16px 32px;overflow:auto;cursor:zoom-out}
+#lb.on,#lb.open{display:flex}
+#lb img{max-width:94vw;max-height:78vh;border-radius:12px;background:#fff}
+#lbbox,.lbinner{max-width:94vw;background:#fff;border-radius:12px;overflow:auto;max-height:calc(100vh - 140px)}
+#lbbox img,.lbinner img{display:block;width:100%;height:auto;max-width:100%;max-height:none;border-radius:0}
+#lb .lbcap{color:#f5f0e8;font-size:14.5px;line-height:1.5;margin-top:14px;max-width:760px;text-align:center}
+#lb .lbbtn,#lb .lbsrc{margin-top:12px;display:inline-flex;gap:8px;align-items:center;background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px}
+#lb .lbbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#lb .close{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:26px;line-height:44px;text-align:center;cursor:pointer;padding:0}
+
+/* Phones */
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .hero{padding-top:28px}
+  h1{font-size:31px}
+  h2{font-size:25px}
+  h3{font-size:21px}
+  .sub,.hero>.lead,.hero .wrap>.lead{font-size:17px}
+  .talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.filtered{padding:20px 18px;border-radius:18px}
+  .try,.apply-panel,.key-point{padding:14px 16px;margin-left:-4px;margin-right:-4px}
+  .lead-in,.gist,.copy p,.about p{font-size:17px}
+  .shead{margin-top:40px}
+  .plan{padding:20px 18px 20px 38px}
+  .nav-in{padding:8px 12px;gap:10px}
+  .brand{font-size:14px}
+  .check{padding:12px 14px}
+  .check{flex-wrap:wrap}
+  .check .when{margin-left:34px}
+  figure{margin:16px -6px}
+  article .about,article .key{padding:0!important;background:none!important;border:0!important}
+}
+</style>
+<style data-page>
+  /* Компоненты саммари поверх книжной темы. Только токены темы, без своих фонов страницы. */
+  .wrap{max-width:900px}
+  section{padding-bottom:8px}
+
+  /* hero: тезис + обложка */
+  .hero-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:var(--gap);align-items:stretch;margin-top:8px}
+  .thesis-card{background:var(--card);border-radius:var(--r);padding:26px 28px}
+  .thesis-card .lab{font-size:15px;font-weight:600;color:var(--accent);margin-bottom:8px}
+  .thesis-card p{font-size:19px;line-height:1.5;font-weight:500;margin:0}
+  .thesis-card .accent{color:var(--accent);font-weight:600}
+  .cover{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--card);min-height:220px}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover .ribbon{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(255,253,249,.94);color:var(--muted);font-size:14px;padding:8px 12px;border-radius:12px}
+
+  /* ссылка «в оригинале» */
+  .src{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap}
+  .src svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
+  .shead .src{margin-left:auto}
+
+  /* сетки карточек: две-три колонки на десктопе, одна на телефоне */
+  .grid{display:grid;gap:var(--gap)}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .grid .card{margin:0;padding:22px 24px}
+  .card h3{font-size:19px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .card h3 .ic{width:32px;height:32px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto}
+  .card p{margin:0 0 10px;color:var(--muted)}
+  .card p:last-child{margin-bottom:0}
+  .card strong{color:var(--ink)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+
+  /* своя SVG-схема: светлый холст; в SVG заливки var(--card)/--*-soft, линии var(--line)/var(--muted), текст var(--ink) */
+  .canvas{background:var(--card);border-radius:var(--r);padding:14px}
+  .canvas svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--sans)}
+  .cap-hand{font-size:14.5px;color:var(--muted);text-align:center;padding:8px 0 2px}
+
+  /* код живым текстом */
+  .code{background:var(--code);border-radius:14px;overflow:hidden;margin:0}
+  .code .bar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line)}
+  .code .bar .lang{font-size:12.5px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+  .code .bar .src{margin-left:auto}
+  .code pre{margin:0;padding:14px 16px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:1.6;color:#4a3a2e;background:none;border-radius:0}
+  .code pre .cm{color:var(--faint)}
+
+  /* таблица */
+  .tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden}
+  .tbl th,.tbl td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  .tbl th{background:var(--accent-soft);color:var(--accent);font-size:13.5px;font-weight:600}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl .best{color:var(--sage);font-weight:700}
+
+  /* цитаты */
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+  .quote{background:var(--card);border-radius:18px;padding:20px 22px;border-left:4px solid var(--accent-soft)}
+  .quote .q{font-size:18px;line-height:1.45;font-weight:500}
+  .quote .m{margin-top:10px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+  /* структура статьи: кликабельные разделы */
+  .tl{position:relative;padding-left:28px}
+  .tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .tl-item{position:relative;background:var(--card);border-radius:18px;padding:16px 20px;margin-bottom:var(--gap)}
+  .tl-item::before{content:"";position:absolute;left:-26px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tl-item.big::before{background:var(--accent)}
+  .tl-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .tl-head h4{font-size:17px;margin:0}
+  .tl-item p{margin:6px 0 0;color:var(--muted)}
+  .tl-thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .tl-thumbs .shot{width:210px;flex:0 0 auto}
+
+  /* цифры */
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+  .fact{background:var(--card);border-radius:18px;padding:18px 14px;text-align:center}
+  .fact .n{font-size:30px;font-weight:700;color:var(--accent);line-height:1.15}
+  .fact .l{font-size:14px;color:var(--muted);margin-top:4px}
+
+  /* инструменты и понятия */
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+  .tool-col{background:var(--card);border-radius:var(--r);padding:20px 24px}
+  .tool-col h3{font-size:15px;color:var(--accent);margin-bottom:8px}
+  .tool{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .tool:last-child{border-bottom:none}
+  .tool .name{font-weight:600;min-width:140px;flex:0 0 auto}
+  .tool .desc{color:var(--muted)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .pill{font-size:13.5px;padding:3px 12px;border-radius:999px;background:var(--lav-soft);color:#5a5470}
+  .pill.good{background:var(--sage-soft);color:var(--sage)}
+  .pill.bad{background:var(--accent-soft);color:var(--accent)}
+  .checks{grid-template-columns:1fr 1fr}
+  .note{font-size:15px;color:var(--muted);background:var(--sky-soft);border-radius:14px;padding:14px 18px;margin-top:16px}
+  .note b{color:var(--ink)}
+
+  @media(max-width:840px){
+    .hero-grid,.g2,.g3,.split,.quotes,.tools,.checks{grid-template-columns:1fr}
+    .facts{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:560px){
+    .tl-thumbs .shot{width:100%}
+    .tool{flex-direction:column;gap:2px}
+    .tool .name{min-width:0}
+    .thesis-card,.tool-col{padding:20px 18px}
+  }
+
+  /* компоненты этой страницы */
+  .panel{background:var(--card);border-radius:var(--r);padding:26px 30px;margin:0 0 var(--gap)}
+  .panel p{margin:0 0 14px}
+  .panel p:last-child,.panel ul:last-child,.panel ol:last-child{margin-bottom:0}
+  .panel h3{font-size:19px;margin:0 0 10px}
+  .panel li{margin-bottom:8px}
+  .fig{background:var(--card);border-radius:var(--r);padding:16px;margin:0 0 var(--gap)}
+  .fig figcaption{padding:2px 8px 4px}
+  .tblwrap{overflow-x:auto;background:var(--card);border-radius:var(--r);padding:8px 10px;margin:0 0 var(--gap)}
+  .tblwrap .tbl{min-width:620px}
+  .tblwrap .tbl.wide{min-width:800px}
+  .tbl td{vertical-align:top}
+  .tbl td:first-child{font-weight:600}
+  .rule{background:var(--accent-soft);border-radius:18px;padding:18px 24px;margin:0 0 var(--gap);font-size:18px;line-height:1.5;font-weight:500}
+  .limit{background:var(--sky-soft);border-radius:18px;padding:18px 24px;margin:0 0 var(--gap)}
+  .code pre{white-space:pre-wrap;overflow-wrap:anywhere}
+  .code{margin:0 0 var(--gap)}
+  #lb img{width:880px;height:auto;object-fit:contain}
+  @media(max-width:560px){.panel{padding:20px 18px}.fig{padding:8px}.rule,.limit{padding:16px 18px}}
+
+  .quote{margin:0 0 var(--gap)} .quote .ru{margin:8px 0 0;color:var(--muted)}
+  .flow{display:flex;gap:12px;align-items:stretch} .flow i{align-self:center}
+  .flow>div{flex:1;background:var(--card);border-radius:18px;padding:18px;text-align:center}
+  .flow>div.on{background:var(--accent-soft)}
+  .flow b,.flow span{display:block}.flow span{color:var(--muted);margin-top:4px}.flow i{font-style:normal;color:var(--accent);font-size:24px}
+  .flow+.cap-hand{margin:0 0 var(--gap)}
+  .fig.small .shot{max-width:428px;margin:0 auto} .fig.small figcaption{text-align:center} #lb img{width:auto;max-width:min(856px,94vw)}
+  @media(max-width:640px){.flow{flex-direction:column;align-items:stretch;text-align:center}.flow i{transform:rotate(90deg);line-height:1}}
+</style>
+
+<style data-visual-html-responsive="v1">
+:root {
+  --page-gutter: 22px;
+  --gutter: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: visible !important;
+}
+
+.wrap,
+.nav-in,
+footer,
+[data-mobile-container] {
+  width: 100% !important;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter) !important;
+}
+
+section {
+  scroll-margin-top: 70px;
+}
+
+.grid > *,
+.hero-grid > *,
+.split > *,
+.quotes > *,
+.checks > *,
+.facts > *,
+.tools > *,
+.debate > *,
+.nav-links,
+.navlinks,
+.shead > *,
+.sec-head > *,
+.tl-item,
+.timeline > *,
+[data-mobile-stack] > * {
+  min-width: 0;
+}
+
+img,
+video,
+audio,
+canvas,
+iframe,
+figure {
+  max-width: 100% !important;
+}
+
+img,
+video,
+canvas {
+  height: auto;
+}
+
+video,
+audio,
+iframe {
+  display: block;
+  width: 100% !important;
+}
+
+iframe {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+svg {
+  max-width: 100%;
+}
+
+pre,
+table,
+.tbl,
+[data-mobile-scroll] {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+table,
+.tbl {
+  display: block;
+}
+
+[data-mobile-scroll] > svg {
+  width: 640px !important;
+  min-width: 640px !important;
+  max-width: none !important;
+  height: auto;
+}
+
+.k,
+.srcline,
+.srcline code,
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.tc,
+.t,
+.timecode,
+.trick-head h3,
+.item-head h3,
+.check .txt,
+.talk p,
+.trick p,
+.trick li,
+.item p,
+.item li,
+.card p,
+.card li,
+.quote .q,
+.quote .ru,
+blockquote .ru,
+.tl-item p,
+.timeline p,
+.deb li,
+.callout,
+.fact .d,
+.tool .desc,
+[data-mobile-copy],
+[data-mobile-copy] p,
+[data-mobile-copy] li,
+[data-mobile-copy] dd,
+[data-mobile-wrap],
+code:not(pre code),
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.links .src {
+  max-width: 100%;
+}
+
+.src,
+.links .src {
+  white-space: normal !important;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: 18px;
+    --gutter: 18px;
+    --radius: 14px;
+  }
+
+  .nav-in,
+  nav .wrap {
+    min-height: 60px;
+    height: auto !important;
+    gap: 8px !important;
+    padding-block: 8px !important;
+  }
+
+  .brand,
+  .navbrand {
+    display: none !important;
+  }
+
+  .nav-links,
+  .navlinks {
+    width: 100%;
+    margin-left: 0 !important;
+    padding-bottom: 2px;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .nav-links::-webkit-scrollbar,
+  .navlinks::-webkit-scrollbar {
+    display: block;
+    height: 2px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  [data-seek] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  a[data-seek],
+  button[data-seek],
+  span[data-seek] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links a,
+  .navlinks a {
+    flex: 0 0 auto;
+    padding: 9px 8px !important;
+  }
+
+  section {
+    padding-block: 52px 36px !important;
+    scroll-margin-top: 56px !important;
+  }
+
+  header.hero,
+  .hero {
+    padding-block: 24px 24px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 8vw, 36px) !important;
+    line-height: 1.1;
+    margin-top: 18px;
+  }
+
+  .g2,
+  .g3,
+  .g4,
+  .grid:not(.g2):not(.g3):not(.g4),
+  .hero-grid,
+  .split,
+  .quotes,
+  .checks,
+  .facts,
+  .tools,
+  .debate,
+  [data-mobile-stack="grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [data-mobile-stack="flex"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]):has(> svg[viewBox]) {
+    max-width: 100%;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]) {
+    width: 640px !important;
+    min-width: 640px !important;
+    max-width: none !important;
+    height: auto;
+  }
+
+  .talk,
+  .trick,
+  .item,
+  .card,
+  .quote,
+  .fact,
+  .check:not(ul),
+  .check > li,
+  .deb,
+  .thesis,
+  .thesis-card,
+  blockquote,
+  .callout,
+  [data-mobile-card] {
+    padding: 20px 18px !important;
+  }
+
+  blockquote {
+    margin-inline: 0 !important;
+  }
+
+  .trick-head,
+  .item-head,
+  .shead,
+  .sec-head,
+  .code .bar,
+  .tl-head,
+  blockquote footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .shead,
+  .sec-head {
+    align-items: flex-start;
+    margin-bottom: 20px !important;
+  }
+
+  .shead h2,
+  .sec-head h2 {
+    font-size: 24px !important;
+  }
+
+  .shead .src,
+  .sec-head .src {
+    margin-left: 0 !important;
+  }
+
+  .trick-head .tnum,
+  .item-head .tnum {
+    min-width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .trick-head h3,
+  .item-head h3 {
+    padding-top: 4px;
+    font-size: 20px;
+  }
+
+  .who {
+    padding-left: 0;
+  }
+
+  .about,
+  .key,
+  .try,
+  .risk {
+    padding: 15px 16px;
+  }
+
+  .hero .sub,
+  .hero .lede,
+  .hero .lead,
+  .lead,
+  .lede,
+  .sec-sub,
+  .talk p,
+  .trick p,
+  .trick li,
+  .item p,
+  .item li,
+  .card p,
+  .card li,
+  .quote .q,
+  .quote .ru,
+  blockquote .ru,
+  .tl-item p,
+  .timeline p,
+  .check .txt,
+  .check > li,
+  .deb li,
+  .callout,
+  .fact .d,
+  .tool .desc,
+  .watch-item p,
+  [data-mobile-copy],
+  [data-mobile-copy] p,
+  [data-mobile-copy] li,
+  [data-mobile-copy] dd {
+    font-size: 16px !important;
+  }
+
+  .fact {
+    align-items: flex-start;
+  }
+
+  .fact .v {
+    min-width: 0 !important;
+  }
+
+  .tl {
+    padding-left: 24px;
+  }
+
+  .tl-thumbs .shot {
+    width: 100% !important;
+  }
+
+  .links {
+    align-items: stretch;
+  }
+
+  .links .src {
+    min-height: 44px;
+    padding: 9px 11px;
+  }
+
+  .check:not(ul) {
+    flex-wrap: wrap;
+  }
+
+  .check .txt {
+    flex: 1 1 220px;
+  }
+
+  #lb,
+  .lightbox {
+    padding: 16px !important;
+  }
+
+  footer {
+    padding-block: 36px 60px !important;
+  }
+}
+</style>
+</head><body>
+<div id="progress"></div>
+<nav><div class="nav-in"><div class="brand"><span class="dot"></span>Конспект</div><div class="nav-links"><a href="#human">Человек</a><a href="#useful">Полезный</a><a href="#clear">Ясный</a><a href="#yours">Ваш</a><a href="#making">Сборка</a><a href="#page">Черновик</a><a href="#apply">Применить</a></div></div></nav>
+<header class="wrap hero">
+<span class="eyebrow">Статья · x.com · 8 декабря 2026</span>
+<h1>Хороший текст, с агентом или без</h1>
+<p class="sub">Эдди Османи о том, какую часть письма можно отдать AI и как сделать текст полезным, ясным и своим.</p>
+<div class="chips"><span class="chip"><b>Addy Osmani</b></span><span class="chip">11 мин чтения</span><a class="chip" href="https://x.com/addyosmani/status/2130198795678015606" target="_blank" rel="noopener">Good writing, with or without an agent ↗</a></div>
+<div class="thesis-card"><div class="lab">Главный тезис</div><p>Хороший текст полезен, ясен и принадлежит вам. С первыми двумя свойствами модель поможет, но <span class="accent">ваш опыт, измерения и убеждения она не заменит</span>.</p></div>
+</header>
+<section class="wrap" id="tldr"><div class="shead rv"><span class="num">TL;DR</span><h2>Суть за минуту</h2></div><div class="grid g2">
+<div class="card rv"><h3>Промпта мало</h3><p>На одинаковый вопрос модель даёт почти одинаковые тексты. Отличие создают ваши истории, числа и ошибки.</p></div>
+<div class="card rv"><h3>Один читатель, один тезис</h3><p>Пишите человеку, которого можете представить. Дайте ему одну мысль, с которой можно спорить.</p></div>
+<div class="card rv"><h3>Проверяемость важнее гладкости</h3><p>Называйте источник, действующее лицо и причину. Абзац, который подошёл бы любой статье, сокращайте.</p></div>
+<div class="card rv"><h3>Часто проще написать самому</h3><p>Если мысль уже ясна, черновик агента может отнять больше времени: из него придётся убирать следы AI.</p></div>
+</div></section>
+
+<section id="human" class="wrap">
+<div class="shead rv"><span class="num">01</span><h2>Что остаётся человеку</h2><a class="src" href="https://x.com/addyosmani/status/2130198795678015606" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>в статье</a></div>
+<div class="panel rv"><p>Если попросить Claude написать эссе о хорошем тексте, получится чистый и грамотный ответ. Другой человек с тем же вопросом получит почти такой же. Когда ваш вклад сводится к промпту, текст ничем не отличается от чужих.</p><p>Роль агентов в работе автора менялась. Сначала они помогали искать идеи и составлять план, потом работали придирчивым редактором и техническим рецензентом. Когда модели стали сильнее, дошло до полной генерации; результат в статье назван «нормальным».</p><p>В этом году автор много занимался тем, чтобы агенты писали лучше, через модели, skills, контекст и промпты. Механическая часть оказалась самой лёгкой. Сделать черновик менее формальным или переписать его для эксперта модель может за минуту.</p></div><div class="tblwrap rv" data-mobile-scroll><table class="tbl"><tr><th>Что помогает сделать AI</th><th>Что может дать только автор</th></tr><tr><td>Нащупать собственную точку зрения</td><td>Личный опыт и ошибки</td></tr><tr><td>Собрать и обобщить материалы</td><td>Числа, которые вы сами измерили</td></tr><tr><td>Сузить широкую тему до тезиса, который можно отстаивать</td><td>Убеждения, которые вы готовы защищать публично</td></tr><tr><td>Начать, чтобы не смотреть на пустую страницу</td><td>Решение, для кого текст и зачем его читать</td></tr></table></div><div class="panel rv"><p>До полной генерации, которая читается как живой текст, по мнению автора, ещё далеко. Модели заметно улучшились, но читатель всё ещё узнаёт отдельные слова и конструкции.</p></div>
+</section>
+
+<section id="useful" class="wrap">
+<div class="shead rv"><span class="num">02</span><h2>Полезный: один читатель и один тезис</h2><a class="src" href="https://x.com/addyosmani/status/2130198795678015606#:~:text=Useful" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>в статье</a></div>
+<div class="panel rv"><h3>Представьте конкретного человека</h3><p>Например, инженера с тремя годами опыта, который сомневается, что успевает за AI. Или себя в прошлом. Если писать для всех, новичку не хватит ясности, а знающий читатель заскучает и не найдёт тонкостей, ради которых пришёл.</p></div><div class="panel rv"><h3>Найдите разрыв в знаниях</h3><p>У читателя уже есть представления о теме: часть верна, часть устарела, часть ошибочна. Технические авторы в первом черновике часто идут от своего вопроса сразу к своему ответу и пропускают то, что читатель знает на самом деле.</p></div><div class="flow rv"><div><b>Что читатель знает</b><span>верное, устаревшее и ошибочное</span></div><i>→</i><div class="on"><b>Ваш текст</b><span>закрывает разрыв</span></div><i>→</i><div><b>Что ему нужно знать</b><span>контекст, которого не хватает</span></div></div><p class="cap-hand">Схема конспекта по разделу Useful</p><div class="panel rv"><h3>Сформулируйте тезис одним предложением</h3><p>Поставьте его ближе к началу и сделайте таким, чтобы с ним можно было спорить. Тема позволяет рассказывать всё, что вы знаете, и текст расползается. Тезис заставляет убеждать.</p></div><div class="quote rv"><div class="q" lang="en">“Every successful piece of nonfiction should leave the reader with one provocative thought that he or she didn’t have before. Not two thoughts, or five, just one.”</div><p class="ru">После удачного нехудожественного текста у читателя остаётся одна новая мысль, которая его задела. Одна, а не две и не пять.</p><div class="m">Уильям Зинсер, On Writing Well <a class="src" href="https://x.com/addyosmani/status/2130198795678015606#:~:text=Useful" target="_blank" rel="noopener">в статье ↗</a></div></div><div class="rule rv">Проверка абзаца: можно ли вставить его в чужую статью на ту же тему? Если да, это вода, даже когда написано хорошо.</div><div class="panel rv"><p>Оставляйте то, что есть только у вас: измерение, историю, контраргумент, рассказ о том, как вы передумали. Если водой оказался весь черновик, не хватает содержания, и правка фраз его не спасёт.</p><p>Чаще всего вода появляется по двум причинам: автор решил, что текст должен быть длиннее самой мысли, или скопировал чужую форму с дежурным вступлением и заключением. Короткий сильный текст лучше длинного скучного.</p></div>
+</section>
+
+<section id="clear" class="wrap">
+<div class="shead rv"><span class="num">03</span><h2>Ясный: то, что можно проверить</h2><a class="src" href="https://x.com/addyosmani/status/2130198795678015606#:~:text=Clear" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>в статье</a></div>
+<div class="panel rv"><p>Автор может ошибаться, но его утверждение должно поддаваться проверке. Ссылка на «исследования» без источника просит верить тому, кого читатель не видит. Назовите источник или прямо скажите, что это ваше мнение.</p></div><div class="tblwrap rv" data-mobile-scroll><table class="tbl wide"><tr><th>Проблема</th><th>Пример из статьи</th><th>Что сделать</th></tr><tr><td>Нет действующего лица</td><td>«Релиз сдвинулся»</td><td>«Я сдвинул релиз, потому что недооценил время миграции». Если конкретного человека нет, обращайтесь к читателю на «вы»</td></tr><tr><td>Невидимый источник</td><td>«Исследования показывают», «эксперты согласны»</td><td>Указать источник или назвать это своим мнением</td></tr><tr><td>Вычурная метафора</td><td>The connective tissue of the system, a load-bearing assumption</td><td>Сказать то же самое прямо</td></tr><tr><td>Оценка вместо факта</td><td>Crucial, pivotal, transformative</td><td>Описать, что происходит. Важность читатель оценит сам</td></tr><tr><td>Пропущена связь</td><td>The benchmark is saturated. The model still fails in production</td><td>Вставить «потому что», «хотя» или «поэтому»</td></tr></table></div><div class="quote rv"><div class="q" lang="en">“Prefer the specific to the general, the definite to the vague, the concrete to the abstract”</div><p class="ru">Предпочитайте частное общему, определённое расплывчатому, конкретное абстрактному.</p><div class="m">Странк и Уайт, The Elements of Style <a class="src" href="https://x.com/addyosmani/status/2130198795678015606#:~:text=Clear" target="_blank" rel="noopener">в статье ↗</a></div></div><div class="panel rv"><h3>Как работает проверка союзом</h3><p>Две короткие фразы рядом при беглом чтении похожи на довод, хотя причина и следствие не названы. В примере с бенчмарком подходит «хотя»: бенчмарк исчерпан, хотя модель по-прежнему ошибается в production. Теперь видно утверждение, которое можно проверить: бенчмарк больше не отражает того, что выходит к пользователям.</p><p>Если союз не встаёт без выдуманной связи, этой связи нет. Такую же видимость довода создают конструкции «это не X, это Y», перечни из трёх пунктов и слишком общие утверждения. По ним читатель быстро узнаёт текст агента, который никто не отредактировал.</p></div><div class="panel rv"><h3>Что вычёркивать</h3><p>Берите короткие слова и оставляйте в предложении одну мысль. Пышный слог часто выдаёт, что автор ещё не разобрался в предмете. При правке отметьте все места, которые кажутся лишними, и проверьте, держится ли текст без них. Если держится, удаляйте.</p><p>С оговорками осторожнее. Если убрать каждое «вероятно» и «я думаю», покажется, что текст никто не писал. Оставьте оговорку там, где вы правда не уверены, и снимите там, где просто боитесь сказать прямо.</p></div><div class="quote rv"><div class="q" lang="en">“Never use a long word where a short one will do”</div><p class="ru">Не берите длинное слово там, где хватит короткого.</p><div class="m">Джордж Оруэлл, Politics and the English Language <a class="src" href="https://x.com/addyosmani/status/2130198795678015606#:~:text=Clear" target="_blank" rel="noopener">в статье ↗</a></div></div>
+</section>
+
+<section id="yours" class="wrap">
+<div class="shead rv"><span class="num">04</span><h2>Ваш: позиция и живой голос</h2><a class="src" href="https://x.com/addyosmani/status/2130198795678015606#:~:text=Yours" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>в статье</a></div>
+<div class="panel rv"><h3>Займите сторону</h3><p>Люди хотят читать мнения, особенно обоснованные. Попытку угодить обеим сторонам читатель заметит. Назовите свою позицию, а рядом укажите предвзятость, сомнения и вопросы без ответа. Затем разберите сильнейший контраргумент или признайте, что он верен.</p></div><div class="panel rv"><h3>Пишите так, как говорите</h3><p>Прочитайте текст вслух. Фразу, которую вы не сказали бы коллеге за обедом, уберите. Первое лицо и «но» в начале предложения допустимы: в тексте участвуют двое, и прятать одного из них незачем.</p><p>Роль тоже играть не нужно. Османи перечисляет, чего избегать: напускной учёности, ложной скромности, нарочитой грубости и вымученности.</p></div><div class="quote rv"><div class="q" lang="en">“Never say anything in writing that you wouldn’t comfortably say in conversation.”</div><p class="ru">Не пишите того, что вам было бы неловко сказать в разговоре.</p><div class="m">Уильям Зинсер, On Writing Well <a class="src" href="https://x.com/addyosmani/status/2130198795678015606#:~:text=Yours" target="_blank" rel="noopener">в статье ↗</a></div></div>
+</section>
+
+<section id="making" class="wrap">
+<div class="shead rv"><span class="num">05</span><h2>Как собрать текст</h2><a class="src" href="https://x.com/addyosmani/status/2130198795678015606#:~:text=Making%20it" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>в статье</a></div>
+<div class="tblwrap rv" data-mobile-scroll><table class="tbl wide"><tr><th>Часть</th><th>Что она должна делать</th><th>Что не работает</th></tr><tr><td>Первое предложение</td><td>Вести ко второму: неожиданный факт, сцена, число, спорный тезис, вопрос</td><td>Определение темы или рассказ о своих намерениях</td></tr><tr><td>Абзац</td><td>Отвечать на вопрос предыдущего или готовить следующий</td><td>Порядок, который держится на одних заголовках: получается список</td></tr><tr><td>Конец</td><td>Вернуться к конкретной детали, сказать, что остаётся важным, и остановиться</td><td>Пересказ всех советов, эффектная фраза под цитату, расплывчатый оптимизм</td></tr><tr><td>Переписывание</td><td>Менять порядок: поднять третий абзац в начало, убрать место, которым вы гордитесь больше всего, найти спрятанную настоящую фразу</td><td>Сглаживание, после которого живая шероховатая фраза становится скучной</td></tr></table></div><div class="panel rv"><p>Связность проверяется просто: закройте продолжение и попробуйте предсказать следующий шаг.</p><p>После сокращений верните в текст жизнь: шутку или образ, которые вы могли срезать. Текст, из которого только вычёркивали, получается правильным, но холодным.</p><p>Перед публикацией прочитайте всё вслух. Ухо ловит то, что пропускает глаз: тяжёлый абзац, фразу, на которую не хватает дыхания, три одинаково построенных предложения подряд. Если вы споткнулись, виновато предложение.</p></div><div class="quote rv"><div class="q" lang="en">“Rewriting is the essence of writing well: it’s where the game is won or lost”</div><p class="ru">Писать хорошо значит переписывать: здесь игру выигрывают или проигрывают.</p><div class="m">Уильям Зинсер, On Writing Well <a class="src" href="https://x.com/addyosmani/status/2130198795678015606#:~:text=Making%20it" target="_blank" rel="noopener">в статье ↗</a></div></div>
+</section>
+
+<section id="page" class="wrap">
+<div class="shead rv"><span class="num">06</span><h2>Три пути к черновику и проверка Pangram</h2><a class="src" href="https://x.com/addyosmani/status/2130198795678015606#:~:text=Getting%20it%20on%20the%20page" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>в статье</a></div>
+<div class="tblwrap rv" data-mobile-scroll><table class="tbl wide"><tr><th>Путь</th><th>Когда подходит</th><th>О чём помнить</th></tr><tr><td>Написать самому</td><td>Вы уже знаете, что хотите сказать</td><td>По опыту автора, часто выходит быстрее, чем просить черновик и потом вычищать из него следы AI</td></tr><tr><td>Надиктовать</td><td>Хочется сохранить свой голос и манеру</td><td>Расшифровку нужно почистить. Иногда Османи поручает часть этой работы агенту</td></tr><tr><td>Поручить агенту</td><td>Нужен полный черновик или весь текст</td><td>Автор советует потратить время на проверку в Pangram</td></tr></table></div><div class="panel rv"><p>Pangram оценивает, похож ли текст в целом на человеческий или на созданный AI. Отношение автора к нему двойственное, «люблю и ненавижу»: добиваться хорошей оценки порой дольше, чем сразу написать самому. Сервис иногда ошибается, и о таких случаях автор писал его команде.</p><p>По наблюдениям автора, Pangram хорошо оценивает тексты с собственным взглядом и личными историями. Поэтому низкая оценка напоминает, что историй не хватает, хотя нужны они не каждому тексту. Целью остаётся сам текст, а оценка служит подсказкой.</p></div><figure class="fig small rv"><div class="shot" data-full="assets/img-02.png" data-href="https://x.com/addyosmani/status/2130198795678015606#:~:text=Getting%20it%20on%20the%20page" data-cap="Оценка Pangram в конце статьи: AI 0%, AI-assisted 0%, Human 100%."><img src="assets/img-02.png" alt="Плашка Pangram: Fully Human-Written, AI 0%, AI-assisted 0%, Human 100%" data-origin="article"></div><figcaption><b>Оценка этой статьи, скриншот из оригинала.</b> Pangram счёл её написанной человеком на 100%. Это вывод детектора, а не доказательство авторства.</figcaption></figure><div class="panel rv"><h3>Две версии одной книги</h3><p>Османи работает над книгой, у которой есть версия без проверок в Pangram и версия с ними. Во второй, получившей хорошую оценку, намного больше личных историй. Именно их не хватало первой.</p><p>Отсюда вывод статьи: модели будут всё лучше строить предложения, и этим можно пользоваться. Остальное улучшается, когда автор добавляет больше себя, ведь «там были только вы».</p></div><div class="limit rv">Это эссе, основанное на личном опыте. Измерений точности Pangram или сравнения времени в нём нет, а пример с книгой описывает один случай.</div>
+</section>
+<section id="apply" class="wrap"><div class="shead rv"><span class="num">✓</span><h2>Как применить</h2></div>
+<p class="lead rv">Порядок работы над одной статьёй, собранный из советов автора. Пункты можно отмечать.</p>
+<div class="checks" style="grid-template-columns:1fr"><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Запишите читателя и разрыв.</b> Одной строкой: кто этот человек, что он уже знает и чего ему не хватает.</div></div><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Сформулируйте спорный тезис.</b> Одно предложение, с которым разумный коллега мог бы не согласиться. Поставьте его ближе к началу.</div></div><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Соберите свой материал до промпта.</b> Выпишите измеренные числа, ошибки, истории и то, в чём вы передумали. Если список пуст, писать пока рано.</div></div><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Выберите способ.</b> Если мысль ясна, пишите сами или диктуйте. Агенту можно отдать поиск материалов, придирчивую редактуру и техническую проверку.</div></div><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Проверьте каждый абзац на переносимость.</b> Всё, что без потерь встанет в чужую статью, сократите или замените своим примером.</div></div><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Проверьте связи и оговорки.</b> Между соседними утверждениями вставьте «потому что», «хотя» или «поэтому». Оставьте только те оговорки, за которыми стоит настоящее сомнение.</div></div><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Переставьте, потом верните жизнь.</b> Попробуйте начать с третьего абзаца. После сокращений проверьте, не исчезли ли шутка или образ.</div></div><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Прочитайте вслух.</b> Перепишите каждое предложение, на котором споткнулись. Затем при желании проверьте текст в Pangram и посмотрите, где не хватает вас.</div></div></div>
+<div class="panel rv" style="margin-top:var(--gap)"><h3>Промпт для агента-редактора</h3><p>Промпт составлен для конспекта, в статье его нет. Он оставляет агенту поиск слабых мест, а содержание возвращает вам.</p></div>
+<div class="code rv"><div class="bar"><span class="lang">prompt · пример конспекта</span></div><pre>Ты придирчивый редактор. Не переписывай текст и не добавляй фактов.
+
+Читатель: &lt;кто это, что уже знает, чего не хватает&gt;
+Тезис: &lt;одно предложение&gt;
+
+Процитируй места, где:
+1. абзац можно без потерь вставить в чужую статью на эту тему;
+2. нет источника, числа или действующего лица;
+3. соседние предложения похожи на довод, но связь не названа;
+4. оценка или метафора заменяет описание того, что произошло;
+5. абзац не следует из предыдущего.
+
+К каждому месту задай вопрос, на который могу ответить только я.</pre></div></section>
+<section id="refs" class="wrap"><div class="shead rv"><span class="num">↗</span><h2>Упомянуто в статье</h2></div><div class="tool-col rv">
+<div class="tool"><span class="name">On Writing Well</span><span class="desc">Книга Уильяма Зинсера. Три из пяти цитат в статье взяты из неё.</span></div>
+<div class="tool"><span class="name">The Elements of Style</span><span class="desc">Руководство по стилю Странка и Уайта.</span></div>
+<div class="tool"><span class="name">Politics and the English Language</span><span class="desc">Эссе Джорджа Оруэлла о ясном языке.</span></div>
+<div class="tool"><span class="name">ASD-STE100</span><span class="desc">Simplified Technical English, упрощённый технический английский. Автор приводит его как пример стиля, в который модель легко переводит черновик.</span></div>
+<div class="tool"><span class="name">Pangram</span><span class="desc">Сервис, который оценивает, написан текст человеком или AI.</span></div>
+</div></section>
+<footer>Визуальный конспект статьи «Good writing, with or without an agent» · Addy Osmani.<br>Текст пересказан по оригиналу, переводы цитат сделаны для конспекта. <a href="https://x.com/addyosmani/status/2130198795678015606" target="_blank" rel="noopener">Открыть оригинал ↗</a></footer>
+<div id="lb"><span class="close">×</span><span id="lbslot"></span><div class="lbcap" id="lbcap"></div><a class="lbbtn" id="lbbtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/></svg>Открыть в статье</a></div>
+<script>
+(function(){
+  var prog=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;prog.style.width=((h.scrollTop)/(h.scrollHeight-h.clientHeight)*100)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+  var navlinks=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var secs=navlinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;navlinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){if(s)spy.observe(s);});
+
+  // lightbox: data-full = image path, data-href = the place in the article
+  var lb=document.getElementById('lb'),lbimg=document.createElement('img'),lbcap=document.getElementById('lbcap'),lbbtn=document.getElementById('lbbtn');
+  document.getElementById('lbslot').replaceWith(lbimg);
+  document.querySelectorAll('.shot[data-full]').forEach(function(s){
+    s.addEventListener('click',function(){
+      lbimg.src=s.getAttribute('data-full');
+      lbcap.textContent=s.getAttribute('data-cap')||'';
+      var href=s.getAttribute('data-href');
+      if(href){lbbtn.href=href;lbbtn.style.display='inline-flex';}else{lbbtn.style.display='none';}
+      lb.classList.add('on');
+    });
+  });
+  function close(){lb.classList.remove('on');lbimg.removeAttribute('src');}
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('close'))close();});
+  lbbtn.addEventListener('click',function(e){e.stopPropagation();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+
+  document.querySelectorAll('.check').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('done');});});
+})();
+</script>
+</body></html>
